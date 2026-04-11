@@ -588,7 +588,7 @@ namespace LoadingBarOutlineFixes
 		((YPos_Recalculated<I> = *orgYPos<I> * multiplier), ...);
 	}
 
-	static void* (__thiscall* orgRGBACtor)(void* obj, void* r, void* g, void* b, void* a);
+	static void* (__fastcall* orgRGBACtor)(void* obj, void*, void* r, void* g, void* b, void* a);
 
 	template<std::size_t NumXPos, std::size_t NumYPos>
 	static void* __fastcall RGBACtor_RecalculatePositions(void* obj, void*, void* r, void* g, void* b, void* a)
@@ -596,7 +596,7 @@ namespace LoadingBarOutlineFixes
 		RecalculateXPositions(std::make_index_sequence<NumXPos>{});
 		RecalculateYPositions(std::make_index_sequence<NumYPos>{});
 
-		return orgRGBACtor(obj, r, g, b, a);
+		return orgRGBACtor(obj, nullptr, r, g, b, a);
 	}
 
 
@@ -1014,7 +1014,7 @@ namespace YouAreHereScalingFixes
 		((YPos_Recalculated<I> = *orgYPos<I> * multiplier), ...);
 	}
 
-	static void* (__thiscall* orgRGBACtor)(void* obj, void* r, void* g, void* b, void* a);
+	static void* (__fastcall* orgRGBACtor)(void* obj, void*, void* r, void* g, void* b, void* a);
 
 	template<std::size_t NumXPos, std::size_t NumYPos>
 	static void* __fastcall RGBACtor_RecalculatePositions(void* obj, void*, void* r, void* g, void* b, void* a)
@@ -1022,7 +1022,7 @@ namespace YouAreHereScalingFixes
 		RecalculateXPositions(std::make_index_sequence<NumXPos>{});
 		RecalculateYPositions(std::make_index_sequence<NumYPos>{});
 
-		return orgRGBACtor(obj, r, g, b, a);
+		return orgRGBACtor(obj, nullptr, r, g, b, a);
 	}
 
 	HOOK_EACH_INIT(XPos, orgXPos, XPos_Recalculated);
@@ -1036,7 +1036,7 @@ float FixedRefValue()
 }
 
 // C-style wrapper for calling a C++ function in GCC-style inline assembly (the function signature is really important here)
-RwFrame* __thiscall CVehicleModelInfo_GetExtrasFrame(CVehicleModelInfo* modelInfo, RpClump* clump)
+RwFrame* __fastcall CVehicleModelInfo_GetExtrasFrame(CVehicleModelInfo* modelInfo, void*, RpClump* clump)
 {
 	return modelInfo->GetExtrasFrame(clump);
 }
@@ -1232,10 +1232,10 @@ namespace Localization
 		return true;
 	}
 
-	static void (__thiscall* orgUpdateCompareFlag_IsMetric)(void* pThis, uint8_t flag);
+	static void (__fastcall* orgUpdateCompareFlag_IsMetric)(void* pThis, void*, uint8_t flag);
 	void __fastcall UpdateCompareFlag_IsMetric(void* pThis, void*, uint8_t)
 	{
-		std::invoke( orgUpdateCompareFlag_IsMetric, pThis, IsMetric_LocaleBased() );
+		std::invoke( orgUpdateCompareFlag_IsMetric, pThis, nullptr, IsMetric_LocaleBased() );
 	}
 
 	uint32_t PrefsLanguage_IsMetric()
@@ -1480,11 +1480,11 @@ namespace MouseSensNewGame
 	static float DefaultHorizontalAccel;
 	static float* fMouseAccelHorzntl;
 
-	static void (__thiscall *orgCtorCameraInit)(void* obj);
+	static void (__fastcall *orgCtorCameraInit)(void* obj, void*);
 	static void __fastcall CtorCameraInit_InitSensitivity(void* obj)
 	{
 		*fMouseAccelHorzntl = DefaultHorizontalAccel;
-		orgCtorCameraInit(obj);
+		orgCtorCameraInit(obj, nullptr);
 	}
 }
 
@@ -1948,10 +1948,10 @@ namespace OutroSplashFix
 		uint8_t r, g, b, a;
 	};
 
-	static RGBA* (__thiscall *orgRGBASet)(RGBA*, uint8_t, uint8_t, uint8_t, uint8_t);
+	static RGBA* (__fastcall *orgRGBASet)(RGBA*, void*, uint8_t, uint8_t, uint8_t, uint8_t);
 	static RGBA* __fastcall RGBASet_Clamp(RGBA* rgba, void*, int r, int g, int b, int a)
 	{
-		return orgRGBASet(rgba, static_cast<uint8_t>(r), static_cast<uint8_t>(g), static_cast<uint8_t>(b), static_cast<uint8_t>(std::clamp(a, 0, 255)));
+		return orgRGBASet(rgba, nullptr, static_cast<uint8_t>(r), static_cast<uint8_t>(g), static_cast<uint8_t>(b), static_cast<uint8_t>(std::clamp(a, 0, 255)));
 	}
 }
 
@@ -3808,3 +3808,4 @@ uint32_t GetBuildNumber()
 {
 	return (SILENTPATCH_REVISION_ID << 8) | SILENTPATCH_BUILD_ID;
 }
+
