@@ -2,6 +2,8 @@
 
 #include "ExternalBindings.hpp"
 
+#include <cmath>
+
 class CTimer
 {
 public:
