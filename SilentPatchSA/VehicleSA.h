@@ -6,7 +6,12 @@
 #include "PedSA.h"
 
 #include "Utils/HookEach.hpp"
+class CVehicle;
 
+namespace LightbeamFix
+{
+    void SetCurrentVehicle(CVehicle* vehicle);
+}
 enum eVehicleType
 {
     VEHICLE_AUTOMOBILE,
@@ -501,11 +506,6 @@ private:
 
 void ReadRotorFixExceptions(const wchar_t* pPath);
 void ReadLightbeamFixExceptions(const wchar_t* pPath);
-
-namespace LightbeamFix
-{
-	void SetCurrentVehicle( CVehicle* vehicle );
-}
 
 static_assert(sizeof(CDoor) == 0x18, "Wrong size: CDoor");
 static_assert(sizeof(CBouncingPanel) == 0x20, "Wrong size: CBouncingPanel");

@@ -1242,10 +1242,12 @@ float FixedRefValue()
 }
 
 // C-style wrapper for calling a C++ function in GCC-style inline assembly (the function signature is really important here)
+#ifndef _MSC_VER
 RwFrame* __thiscall CVehicleModelInfo_GetExtrasFrame(CVehicleModelInfo* modelInfo, RpClump* clump)
 {
 	return modelInfo->GetExtrasFrame(clump);
 }
+#endif
 
 __declspec(naked) void CreateInstance_BikeFix()
 {

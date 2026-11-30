@@ -26,4 +26,6 @@ namespace Common
 	}
 };
 
+#ifndef _GTA_SA
 extern ExternalFunc<class CEntity*()> FindPlayerPed;
+#endif
